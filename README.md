@@ -1,92 +1,35 @@
-# 📊 QueryMate AI: Natural Language Business Intelligence System
+# 🚀 QueryMate AI: Natural Language Business Intelligence System
 
-An end-to-end Data Analytics project built on the **Olist Brazilian E-Commerce Dataset** that combines business analytics, machine learning forecasting, SQL, and Generative AI into a single business intelligence solution.
-
-The project analyzes over **100K+ e-commerce orders**, predicts future revenue using Machine Learning, and allows users to ask business questions in natural language through **QueryMate AI**, which automatically converts English questions into SQL queries.
+An end-to-end AI-powered Business Intelligence project built on the **Olist Brazilian E-Commerce Dataset**. The system combines **Data Analytics, Machine Learning, SQL, and Google Gemini AI** to analyze business data and answer natural language business questions using automatically generated SQL queries.
 
 ---
 
-# 🚀 Features
+## 📌 Project Overview
 
-### 📈 Business Analytics
+QueryMate AI allows users to ask business questions in plain English, such as:
 
-- Revenue Analysis
-- Monthly Revenue Trend
-- Order Trend Analysis
-- Customer Analysis
-- Average Order Value
-- Top Categories by Revenue
-- Top Products by Revenue
-- Seller Performance Analysis
+> *"What is the total sales revenue?"*
 
----
+The system automatically:
 
-### 👥 Customer Analytics
+- Converts natural language into SQL using **Google Gemini**
+- Executes the SQL on a SQLite database
+- Returns the business results
+- Generates an AI-powered business insight
 
-- RFM (Recency, Frequency, Monetary) Analysis
-- Customer Segmentation
-- High Value Customer Identification
+The project also includes exploratory data analysis, customer segmentation using RFM Analysis, and monthly sales forecasting.
 
 ---
 
-### 🤖 Machine Learning
+# 📊 Features
 
-Built multiple forecasting models for monthly revenue prediction.
-
-Models used:
-
-- Linear Regression
-- Decision Tree Regressor
-- Random Forest Regressor
-
-Final Model:
-
-- Random Forest Regressor
-
-Performance:
-
-- **MAE:** ~6,569
-- **R² Score:** ~0.59
-
----
-
-### 🗄 SQLite Data Warehouse
-
-Created a lightweight analytical database by integrating multiple Olist tables including:
-
-- Orders
-- Customers
-- Order Items
-- Products
-- Sales
-
-Used SQL for business reporting and analytical queries.
-
----
-
-### 🤖 QueryMate AI
-
-A Natural Language Business Intelligence Assistant built using:
-
-- LangChain
-- Google Gemini
-- SQLite
-
-Users can simply ask questions like:
-
-> "What is the total revenue?"
-
-or
-
-> "Show the top 5 categories by revenue."
-
-QueryMate automatically:
-
-1. Understands the question
-2. Generates SQL
-3. Executes SQL on SQLite
-4. Returns the results
-5. Generates business insights using Gemini
+- 📈 Exploratory Data Analysis (EDA)
+- 👥 Customer Segmentation using RFM Analysis
+- 🤖 Monthly Revenue Forecasting using Random Forest
+- 💬 Natural Language to SQL using Google Gemini
+- 🗄 SQLite Business Database
+- 🧠 AI-generated Business Insights
+- 📉 Data Visualization with Matplotlib
 
 ---
 
@@ -116,125 +59,99 @@ Sales-Analytics-QueryMate/
 │
 ├── notebooks/
 │   ├── 01_EDA.ipynb
-│   └── 02_QueryMate.ipynb
+│   ├── 02_RFM.ipynb
+│   ├── 03_Forecasting.ipynb
+│   └── 04_QueryMate.ipynb
 │
-├── sales_analytics.db
+├── images/
 ├── requirements.txt
-├── .gitignore
-└── README.md
+├── README.md
+└── .gitignore
 ```
 
 ---
 
-# 📊 Business Questions Answered
+# 📷 Project Screenshots
 
-- What is the total revenue?
-- Which product categories generate the highest revenue?
-- Which sellers generate the highest sales?
-- How has revenue changed over time?
-- Which customers are the most valuable?
-- What is the average order value?
-- How can customers be segmented using RFM analysis?
+## AI-Powered QueryMate
+
+![QueryMate](images/querymate_demo.png)
 
 ---
 
-# 🤖 QueryMate Workflow
+## Monthly Revenue Forecasting
 
-```
-User Question
-      │
-      ▼
-Gemini (LangChain)
-      │
-      ▼
-Generate SQL
-      │
-      ▼
-SQLite Database
-      │
-      ▼
-Execute Query
-      │
-      ▼
-Return Data
-      │
-      ▼
-AI Business Insight
-```
-## 🏗️ System Architecture
-
-```mermaid
-flowchart TD
-
-A["👤 User Question"] --> B["🤖 QueryMate AI<br/>(LangChain + Gemini)"]
-
-B --> C["📝 SQL Generation"]
-
-C --> D["🗄️ SQLite Database"]
-
-D --> E["📊 Query Result"]
-
-E --> F["💡 AI Business Insight"]
-
-F --> G["✅ Final Answer"]
-```
-## 🏗️ System Architecture
-
-```text
-                    ┌─────────────────────────────┐
-                    │        User Question        │
-                    │ "Top 5 categories by sales" │
-                    └──────────────┬──────────────┘
-                                   │
-                                   ▼
-                    ┌─────────────────────────────┐
-                    │      QueryMate AI Agent     │
-                    │   (LangChain + Gemini API)  │
-                    └──────────────┬──────────────┘
-                                   │
-                     Generates Optimized SQL
-                                   │
-                                   ▼
-                    ┌─────────────────────────────┐
-                    │      SQLite Database        │
-                    │     sales_analytics.db      │
-                    └──────────────┬──────────────┘
-                                   │
-                           Execute SQL Query
-                                   │
-                                   ▼
-                    ┌─────────────────────────────┐
-                    │     Query Result (Pandas)   │
-                    └──────────────┬──────────────┘
-                                   │
-                      Business Insight Generation
-                                   │
-                                   ▼
-                    ┌─────────────────────────────┐
-                    │      AI Business Insight    │
-                    │ + Tabular Query Result      │
-                    └─────────────────────────────┘
-```
----
-
-# 📈 Machine Learning Workflow
-
-- Data Cleaning
-- Feature Engineering
-- Monthly Aggregation
-- Feature Creation
-- Model Training
-- Model Evaluation
-- Revenue Forecasting
+![Forecasting](images/actual_vs_predicted.png)
 
 ---
 
-# 📦 Installation
+## Feature Importance
+
+![Feature Importance](images/feature_importance.png)
+
+---
+
+## Customer Segmentation
+
+![Customer Segments](images/customer_segments.png)
+
+---
+
+## Top Revenue Categories
+
+![Top Categories](images/top_categories.png)
+
+---
+
+## Top Product Categories
+
+![Top Categories](images/top_categories.png)
+
+---
+
+# 📈 Machine Learning
+
+Model Used:
+
+- Random Forest Regressor
+
+Features:
+
+- Lag Features
+- Rolling Mean
+- Purchase Month
+- Purchase Year
+- Quarter
+- Average Order Value
+
+Target:
+
+- Monthly Revenue Forecasting
+
+---
+
+# 💬 Example Questions
+
+```
+What is the total sales revenue?
+
+Top 5 product categories by revenue
+
+Which state generated the highest revenue?
+
+Average order value
+
+Top 10 customers by spending
+```
+
+---
+
+# 🚀 Getting Started
 
 Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/Sales-Analytics-QueryMate.git
+git clone https://github.com/SiddSynth/querymate-ai-business-intelligence.git
 ```
 
 Install dependencies
@@ -243,41 +160,31 @@ Install dependencies
 pip install -r requirements.txt
 ```
 
-Create a `.env` file
+Run the notebooks in order
 
-```env
-GOOGLE_API_KEY=YOUR_API_KEY
+```
+01_EDA
+
+↓
+
+02_RFM
+
+↓
+
+03_Forecasting
+
+↓
+
+04_QueryMate
 ```
 
-Run:
-
-- `01_EDA.ipynb`
-- `02_QueryMate.ipynb`
-
 ---
 
-# 📌 Key Learnings
+# 📊 Dataset
 
-- End-to-end Data Analytics workflow
-- Business KPI analysis
-- Machine Learning forecasting
-- Customer RFM segmentation
-- SQLite database design
-- SQL analytics
-- LangChain integration
-- Natural Language to SQL generation
-- AI-powered business intelligence
+Olist Brazilian E-Commerce Dataset
 
----
-
-# 🔮 Future Improvements
-
-- Interactive Streamlit Dashboard
-- Power BI Dashboard
-- Better Forecasting Models (XGBoost / Prophet)
-- Query Memory
-- Conversation History
-- Voice-based Query Assistant
+More than **100,000+ e-commerce orders** were analyzed to generate customer insights and build AI-powered business intelligence workflows.
 
 ---
 
@@ -285,6 +192,8 @@ Run:
 
 **Siddharth Sharma**
 
-Final Year B.Tech (Computer Science - AI)
+LinkedIn:
+(Add your LinkedIn URL)
 
-Aspiring Data Analyst | Data Scientist | Machine Learning Engineer
+GitHub:
+https://github.com/SiddSynth
