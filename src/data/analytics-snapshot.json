@@ -1,0 +1,666 @@
+{
+  "kpis": {
+    "totalRevenue": 10725718.58,
+    "totalOrders": 90900,
+    "totalCustomers": 87929,
+    "totalItems": 104397,
+    "avgOrderValue": 117.99,
+    "avgItemValue": 102.74,
+    "categoriesCount": 72,
+    "statesCount": 27,
+    "dateRange": {
+      "start": "2016-09-04",
+      "end": "2018-09-03"
+    }
+  },
+  "monthlyTrend": [
+    {
+      "month": "2016-09",
+      "revenue": 354.75,
+      "orders": 3,
+      "customers": 3,
+      "items": 6,
+      "aov": 118.25
+    },
+    {
+      "month": "2016-10",
+      "revenue": 34567.22,
+      "orders": 271,
+      "customers": 269,
+      "items": 326,
+      "aov": 127.55
+    },
+    {
+      "month": "2016-12",
+      "revenue": 19.62,
+      "orders": 1,
+      "customers": 1,
+      "items": 1,
+      "aov": 19.62
+    },
+    {
+      "month": "2017-01",
+      "revenue": 81773.49,
+      "orders": 699,
+      "customers": 666,
+      "items": 861,
+      "aov": 116.99
+    },
+    {
+      "month": "2017-02",
+      "revenue": 181857.4,
+      "orders": 1587,
+      "customers": 1562,
+      "items": 1800,
+      "aov": 114.59
+    },
+    {
+      "month": "2017-03",
+      "revenue": 275109.64,
+      "orders": 2411,
+      "customers": 2373,
+      "items": 2759,
+      "aov": 114.11
+    },
+    {
+      "month": "2017-04",
+      "revenue": 250486.89,
+      "orders": 2165,
+      "customers": 2134,
+      "items": 2435,
+      "aov": 115.7
+    },
+    {
+      "month": "2017-05",
+      "revenue": 393075.54,
+      "orders": 3380,
+      "customers": 3314,
+      "items": 3843,
+      "aov": 116.29
+    },
+    {
+      "month": "2017-06",
+      "revenue": 335977.15,
+      "orders": 2977,
+      "customers": 2919,
+      "items": 3335,
+      "aov": 112.86
+    },
+    {
+      "month": "2017-07",
+      "revenue": 442970.8,
+      "orders": 3732,
+      "customers": 3659,
+      "items": 4268,
+      "aov": 118.7
+    },
+    {
+      "month": "2017-08",
+      "revenue": 456180.27,
+      "orders": 3966,
+      "customers": 3891,
+      "items": 4559,
+      "aov": 115.02
+    },
+    {
+      "month": "2017-09",
+      "revenue": 457950.42,
+      "orders": 3862,
+      "customers": 3801,
+      "items": 4413,
+      "aov": 118.58
+    },
+    {
+      "month": "2017-10",
+      "revenue": 502336.17,
+      "orders": 4173,
+      "customers": 4109,
+      "items": 4898,
+      "aov": 120.38
+    },
+    {
+      "month": "2017-11",
+      "revenue": 810194.87,
+      "orders": 6856,
+      "customers": 6752,
+      "items": 8038,
+      "aov": 118.17
+    },
+    {
+      "month": "2017-12",
+      "revenue": 619174.15,
+      "orders": 5227,
+      "customers": 5165,
+      "items": 5896,
+      "aov": 118.46
+    },
+    {
+      "month": "2018-01",
+      "revenue": 792547.74,
+      "orders": 6714,
+      "customers": 6622,
+      "items": 7673,
+      "aov": 118.04
+    },
+    {
+      "month": "2018-02",
+      "revenue": 717975.09,
+      "orders": 6230,
+      "customers": 6085,
+      "items": 7191,
+      "aov": 115.24
+    },
+    {
+      "month": "2018-03",
+      "revenue": 786957.05,
+      "orders": 6591,
+      "customers": 6508,
+      "items": 7585,
+      "aov": 119.4
+    },
+    {
+      "month": "2018-04",
+      "revenue": 775262.85,
+      "orders": 6368,
+      "customers": 6316,
+      "items": 7380,
+      "aov": 121.74
+    },
+    {
+      "month": "2018-05",
+      "revenue": 754458.19,
+      "orders": 6293,
+      "customers": 6244,
+      "items": 7315,
+      "aov": 119.89
+    },
+    {
+      "month": "2018-06",
+      "revenue": 679259.52,
+      "orders": 5642,
+      "customers": 5606,
+      "items": 6529,
+      "aov": 120.39
+    },
+    {
+      "month": "2018-07",
+      "revenue": 687499.44,
+      "orders": 5754,
+      "customers": 5697,
+      "items": 6524,
+      "aov": 119.48
+    },
+    {
+      "month": "2018-08",
+      "revenue": 689563.86,
+      "orders": 5997,
+      "customers": 5962,
+      "items": 6761,
+      "aov": 114.98
+    },
+    {
+      "month": "2018-09",
+      "revenue": 166.46,
+      "orders": 1,
+      "customers": 1,
+      "items": 1,
+      "aov": 166.46
+    }
+  ],
+  "topCategories": [
+    {
+      "category": "bed_bath_table",
+      "revenue": 1141420.95,
+      "orders": 9244,
+      "items": 10918
+    },
+    {
+      "category": "sports_leisure",
+      "revenue": 879791.98,
+      "orders": 7301,
+      "items": 8201
+    },
+    {
+      "category": "health_beauty",
+      "revenue": 829000.17,
+      "orders": 7744,
+      "items": 8542
+    },
+    {
+      "category": "computers_accessories",
+      "revenue": 819484.34,
+      "orders": 6373,
+      "items": 7475
+    },
+    {
+      "category": "furniture_decor",
+      "revenue": 762065.99,
+      "orders": 6156,
+      "items": 8003
+    },
+    {
+      "category": "watches_gifts",
+      "revenue": 684341.43,
+      "orders": 4731,
+      "items": 5088
+    },
+    {
+      "category": "housewares",
+      "revenue": 605907.7,
+      "orders": 5588,
+      "items": 6646
+    },
+    {
+      "category": "cool_stuff",
+      "revenue": 464035.71,
+      "orders": 3227,
+      "items": 3380
+    },
+    {
+      "category": "auto",
+      "revenue": 410148.31,
+      "orders": 3506,
+      "items": 3806
+    },
+    {
+      "category": "toys",
+      "revenue": 396699.22,
+      "orders": 3566,
+      "items": 3791
+    },
+    {
+      "category": "garden_tools",
+      "revenue": 385445.33,
+      "orders": 3248,
+      "items": 4060
+    },
+    {
+      "category": "perfumery",
+      "revenue": 341385.75,
+      "orders": 2878,
+      "items": 3131
+    }
+  ],
+  "topStates": [
+    {
+      "state": "SP",
+      "revenue": 4235282.81,
+      "orders": 38747,
+      "customers": 37454
+    },
+    {
+      "state": "RJ",
+      "revenue": 1456584.28,
+      "orders": 11762,
+      "customers": 11340
+    },
+    {
+      "state": "MG",
+      "revenue": 1274852.3,
+      "orders": 10651,
+      "customers": 10318
+    },
+    {
+      "state": "RS",
+      "revenue": 612469.63,
+      "orders": 4996,
+      "customers": 4828
+    },
+    {
+      "state": "PR",
+      "revenue": 546526.75,
+      "orders": 4608,
+      "customers": 4464
+    },
+    {
+      "state": "SC",
+      "revenue": 400054.2,
+      "orders": 3297,
+      "customers": 3212
+    },
+    {
+      "state": "BA",
+      "revenue": 389498.15,
+      "orders": 3037,
+      "customers": 2945
+    },
+    {
+      "state": "DF",
+      "revenue": 239532.34,
+      "orders": 1968,
+      "customers": 1909
+    },
+    {
+      "state": "GO",
+      "revenue": 226290.04,
+      "orders": 1820,
+      "customers": 1761
+    },
+    {
+      "state": "ES",
+      "revenue": 225785.57,
+      "orders": 1880,
+      "customers": 1815
+    },
+    {
+      "state": "PE",
+      "revenue": 194239.95,
+      "orders": 1449,
+      "customers": 1411
+    },
+    {
+      "state": "CE",
+      "revenue": 151909.64,
+      "orders": 1125,
+      "customers": 1105
+    },
+    {
+      "state": "PA",
+      "revenue": 117434.68,
+      "orders": 827,
+      "customers": 805
+    },
+    {
+      "state": "MT",
+      "revenue": 103419.74,
+      "orders": 787,
+      "customers": 758
+    },
+    {
+      "state": "MA",
+      "revenue": 90121.36,
+      "orders": 641,
+      "customers": 622
+    }
+  ],
+  "rfmSegments": [
+    {
+      "segment": "At Risk",
+      "customers": 20946,
+      "avgRecency": 400.26,
+      "avgFrequency": 1.05,
+      "avgMonetary": 122.55,
+      "totalRevenue": 2566990.72
+    },
+    {
+      "segment": "Others",
+      "customers": 21017,
+      "avgRecency": 343.42,
+      "avgFrequency": 1.0,
+      "avgMonetary": 117.3,
+      "totalRevenue": 2465306.88
+    },
+    {
+      "segment": "Loyal Customers",
+      "customers": 17673,
+      "avgRecency": 174.38,
+      "avgFrequency": 1.03,
+      "avgMonetary": 121.42,
+      "totalRevenue": 2145913.56
+    },
+    {
+      "segment": "Champions",
+      "customers": 14138,
+      "avgRecency": 95.81,
+      "avgFrequency": 1.09,
+      "avgMonetary": 130.82,
+      "totalRevenue": 1849506.17
+    },
+    {
+      "segment": "New Customers",
+      "customers": 14155,
+      "avgRecency": 95.97,
+      "avgFrequency": 1.0,
+      "avgMonetary": 119.96,
+      "totalRevenue": 1698001.25
+    }
+  ],
+  "forecast": {
+    "metrics": {
+      "mae": 123761.21,
+      "r2": 0.444,
+      "maeCompleteMonths": 39021.4,
+      "trainCount": 17,
+      "testCount": 5,
+      "model": "RandomForestRegressor (n_estimators=300, random_state=42)"
+    },
+    "series": [
+      {
+        "month": "2016-12-01",
+        "actual": 19.62,
+        "predicted": 59566.13,
+        "orders": 1,
+        "customers": 1,
+        "avg_order_value": 19.62,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2017-01-01",
+        "actual": 81773.49,
+        "predicted": 106397.82,
+        "orders": 699,
+        "customers": 666,
+        "avg_order_value": 94.98,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2017-02-01",
+        "actual": 181857.4,
+        "predicted": 184766.09,
+        "orders": 1587,
+        "customers": 1562,
+        "avg_order_value": 101.03,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2017-03-01",
+        "actual": 275109.64,
+        "predicted": 264893.11,
+        "orders": 2411,
+        "customers": 2373,
+        "avg_order_value": 99.71,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2017-04-01",
+        "actual": 250486.89,
+        "predicted": 267637.78,
+        "orders": 2165,
+        "customers": 2134,
+        "avg_order_value": 102.87,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2017-05-01",
+        "actual": 393075.54,
+        "predicted": 379513.34,
+        "orders": 3380,
+        "customers": 3314,
+        "avg_order_value": 102.28,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2017-06-01",
+        "actual": 335977.15,
+        "predicted": 354767.54,
+        "orders": 2977,
+        "customers": 2919,
+        "avg_order_value": 100.74,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2017-07-01",
+        "actual": 442970.8,
+        "predicted": 441485.52,
+        "orders": 3732,
+        "customers": 3659,
+        "avg_order_value": 103.79,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2017-08-01",
+        "actual": 456180.27,
+        "predicted": 453442.21,
+        "orders": 3966,
+        "customers": 3891,
+        "avg_order_value": 100.06,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2017-09-01",
+        "actual": 457950.42,
+        "predicted": 465982.61,
+        "orders": 3862,
+        "customers": 3801,
+        "avg_order_value": 103.77,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2017-10-01",
+        "actual": 502336.17,
+        "predicted": 497256.91,
+        "orders": 4173,
+        "customers": 4109,
+        "avg_order_value": 102.56,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2017-11-01",
+        "actual": 810194.87,
+        "predicted": 717848.41,
+        "orders": 6856,
+        "customers": 6752,
+        "avg_order_value": 100.8,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2017-12-01",
+        "actual": 619174.15,
+        "predicted": 639315.28,
+        "orders": 5227,
+        "customers": 5165,
+        "avg_order_value": 105.02,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2018-01-01",
+        "actual": 792547.74,
+        "predicted": 782656.34,
+        "orders": 6714,
+        "customers": 6622,
+        "avg_order_value": 103.29,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2018-02-01",
+        "actual": 717975.09,
+        "predicted": 736261.15,
+        "orders": 6230,
+        "customers": 6085,
+        "avg_order_value": 99.84,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2018-03-01",
+        "actual": 786957.05,
+        "predicted": 782281.5,
+        "orders": 6591,
+        "customers": 6508,
+        "avg_order_value": 103.75,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2018-04-01",
+        "actual": 775262.85,
+        "predicted": 767526.43,
+        "orders": 6368,
+        "customers": 6316,
+        "avg_order_value": 105.05,
+        "dataset_split": "train"
+      },
+      {
+        "month": "2018-05-01",
+        "actual": 754458.19,
+        "predicted": 765715.36,
+        "orders": 6293,
+        "customers": 6244,
+        "avg_order_value": 103.14,
+        "dataset_split": "test"
+      },
+      {
+        "month": "2018-06-01",
+        "actual": 679259.52,
+        "predicted": 715607.1,
+        "orders": 5642,
+        "customers": 5606,
+        "avg_order_value": 104.04,
+        "dataset_split": "test"
+      },
+      {
+        "month": "2018-07-01",
+        "actual": 687499.44,
+        "predicted": 730833.57,
+        "orders": 5754,
+        "customers": 5697,
+        "avg_order_value": 105.38,
+        "dataset_split": "test"
+      },
+      {
+        "month": "2018-08-01",
+        "actual": 689563.86,
+        "predicted": 754710.59,
+        "orders": 5997,
+        "customers": 5962,
+        "avg_order_value": 101.99,
+        "dataset_split": "test"
+      },
+      {
+        "month": "2018-09-01",
+        "actual": 166.46,
+        "predicted": 462886.92,
+        "orders": 1,
+        "customers": 1,
+        "avg_order_value": 166.46,
+        "dataset_split": "test"
+      }
+    ],
+    "featureImportance": [
+      {
+        "feature": "lag_2",
+        "importance": 0.2185
+      },
+      {
+        "feature": "customers",
+        "importance": 0.2089
+      },
+      {
+        "feature": "orders",
+        "importance": 0.1964
+      },
+      {
+        "feature": "rolling_mean_3",
+        "importance": 0.1544
+      },
+      {
+        "feature": "lag_1",
+        "importance": 0.1535
+      },
+      {
+        "feature": "purchase_year",
+        "importance": 0.0263
+      },
+      {
+        "feature": "purchase_month",
+        "importance": 0.0199
+      },
+      {
+        "feature": "avg_order_value",
+        "importance": 0.0141
+      },
+      {
+        "feature": "quarter",
+        "importance": 0.0079
+      }
+    ]
+  }
+}

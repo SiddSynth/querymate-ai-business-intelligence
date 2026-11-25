@@ -1,5 +1,14 @@
 # Environment variables
 .env
+.env.local
+.env.*.local
+
+# Node / Next.js / Vercel
+node_modules/
+.next/
+out/
+.vercel/
+next-env.d.ts
 
 # Python
 __pycache__/
@@ -20,5 +29,6 @@ venv/
 .venv/
 env/
 
-# SQLite (optional)
+# SQLite (ignore local scratch DBs, keep Vercel-bundled db/querymate.db)
 *.db
+!db/querymate.db

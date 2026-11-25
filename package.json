@@ -1,0 +1,29 @@
+{
+  "name": "sales-analytics-querymate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QueryMate AI: Natural Language Business Intelligence, RFM Segmentation, and Sales Forecasting on the Olist E-Commerce Dataset.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@google/genai": "^1.30.0",
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.3",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sql.js": "^1.13.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.7",
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "@types/sql.js": "^1.4.9",
+    "tailwindcss": "^4.1.7",
+    "typescript": "^5.8.3"
+  }
+}
