@@ -4,6 +4,18 @@ An end-to-end AI-powered Business Intelligence application built on the **Olist 
 
 ---
 
+## Try a business question
+
+Start the app with the [local quickstart](#run-locally). In a session without a Gemini key, ask **Top 5 product categories by revenue**. The demo matches this question to a bundled SQL template, runs it against the included SQLite database, and displays the result. You can inspect the SQL in the interface.
+
+| Mode | What runs |
+| --- | --- |
+| Keyless demo | Supported questions use bundled SQL templates and query the included database. |
+| Live Gemini | Gemini generates SQL. The API validates it and can ask Gemini for one revision before execution. |
+| Direct SQL | The API validates and runs the edited query against SQLite. |
+
+For live queries, the path is question → Gemini → SQL validation → SQLite → result table, chart, and grounded insight. See the [query API](src/app/api/query/route.ts) and [SQL guard](src/lib/sql-guard.ts).
+
 ## Project Overview
 
 QueryMate AI lets business stakeholders ask questions in plain English—such as:
@@ -75,11 +87,11 @@ Sales-Analytics-QueryMate/
 
 1. **Install dependencies**:
    ```bash
-   npm install
+   npm ci
    ```
 
-2. **Configure environment variables**:
-   Create `.env.local` (or `.env`) with your Gemini API key:
+2. **Optional — enable live Gemini**:
+   For the keyless example, skip this step. For live generation, use [`.env.example`](.env.example) as a reference and set your key in `.env.local`:
    ```env
    GOOGLE_API_KEY=your_gemini_api_key_here
    ```
