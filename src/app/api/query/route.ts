@@ -7,6 +7,7 @@ import {
   generateSqlWithGemini,
   type ParentQueryContext,
 } from "@/lib/gemini";
+import type { QueryAnatomy } from "@/lib/types";
 import {
   resolveDemoTemplate,
   STARTER_QUESTIONS,
@@ -20,23 +21,6 @@ interface QueryRequestBody {
   customSql?: string;
   apiKey?: string;
   parentContext?: ParentQueryContext;
-}
-
-export interface QueryAnatomy {
-  generator: "gemini" | "demo-template" | "direct-sql";
-  model: string | null;
-  validation: {
-    passed: boolean;
-    limitEnforced: boolean;
-  };
-  repair: {
-    attempted: boolean;
-    succeeded: boolean;
-    reason?: string;
-  };
-  insightSource: "gemini" | "deterministic";
-  insightFallbackReason?: string;
-  usedParentContext: boolean;
 }
 
 export async function POST(req: NextRequest) {
