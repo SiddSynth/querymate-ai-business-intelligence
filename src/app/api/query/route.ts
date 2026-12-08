@@ -2,10 +2,16 @@ import { NextRequest, NextResponse } from "next/server";
 import { executeReadOnlyQuery } from "@/lib/db";
 import { sanitizeAndValidateSql } from "@/lib/sql-guard";
 import {
-  DEMO_FALLBACK_TEMPLATES,
+  buildDeterministicInsight,
   generateInsightWithGemini,
   generateSqlWithGemini,
+  type ParentQueryContext,
 } from "@/lib/gemini";
+import {
+  resolveDemoTemplate,
+  STARTER_QUESTIONS,
+  SUPPORTED_DEMO_TOPICS,
+} from "@/lib/demo-templates";
 
 export const runtime = "nodejs";
 
@@ -13,6 +19,24 @@ interface QueryRequestBody {
   question?: string;
   customSql?: string;
   apiKey?: string;
+  parentContext?: ParentQueryContext;
+}
+
+export interface QueryAnatomy {
+  generator: "gemini" | "demo-template" | "direct-sql";
+  model: string | null;
+  validation: {
+    passed: boolean;
+    limitEnforced: boolean;
+  };
+  repair: {
+    attempted: boolean;
+    succeeded: boolean;
+    reason?: string;
+  };
+  insightSource: "gemini" | "deterministic";
+  insightFallbackReason?: string;
+  usedParentContext: boolean;
 }
 
 export async function POST(req: NextRequest) {
@@ -21,6 +45,16 @@ export async function POST(req: NextRequest) {
     const question = (body.question ?? "").trim();
     const customSql = (body.customSql ?? "").trim();
     const userApiKey = (body.apiKey ?? "").trim();
+    const parentContext =
+      body.parentContext &&
+      typeof body.parentContext.question === "string" &&
+      typeof body.parentContext.sql === "string"
+        ? {
+            question: body.parentContext.question.slice(0, 300),
+            sql: body.parentContext.sql.slice(0, 1500),
+            summary: body.parentContext.summary?.slice(0, 300),
+          }
+        : undefined;
 
     if (!question && !customSql) {
       return NextResponse.json(
@@ -29,9 +63,17 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const effectiveKey = userApiKey || process.env.GOOGLE_API_KEY?.trim() || "";
+    if (question.length > 500) {
+      return NextResponse.json(
+        { error: "Question is too long (max 500 characters)." },
+        { status: 400 }
+      );
+    }
 
-    // Direct read-only SQL execution mode (when user edits generated SQL)
+    const effectiveKey = userApiKey || process.env.GOOGLE_API_KEY?.trim() || "";
+    const configuredModel = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+
+    // 1. Direct read-only SQL execution mode (when user edits generated SQL)
     if (customSql) {
       const check = sanitizeAndValidateSql(customSql);
       if (!check.valid) {
@@ -41,9 +83,28 @@ export async function POST(req: NextRequest) {
         );
       }
 
-      const result = await executeReadOnlyQuery(check.sql);
-      let insight = `Executed custom SQL query in ${result.executionMs} ms, returning ${result.rowCount} row${result.rowCount === 1 ? "" : "s"}.`;
-      let mode: "live-gemini" | "sql-direct" = "sql-direct";
+      let result;
+      try {
+        result = await executeReadOnlyQuery(check.sql);
+      } catch (sqlErr) {
+        return NextResponse.json(
+          {
+            error:
+              sqlErr instanceof Error
+                ? `SQLite error: ${sqlErr.message}`
+                : "SQLite execution error.",
+            sql: check.sql,
+          },
+          { status: 400 }
+        );
+      }
+
+      let insight = buildDeterministicInsight(
+        question || "Custom SQL Query",
+        result
+      );
+      let insightSource: "gemini" | "deterministic" = "deterministic";
+      let insightFallbackReason: string | undefined;
 
       if (effectiveKey && question) {
         try {
@@ -53,36 +114,68 @@ export async function POST(req: NextRequest) {
             result,
             effectiveKey
           );
-          mode = "live-gemini";
-        } catch {
-          // Keep deterministic summary if insight generation fails
+          insightSource = "gemini";
+        } catch (err) {
+          insightFallbackReason =
+            err instanceof Error
+              ? "AI insight unavailable; showing deterministic summary."
+              : "AI insight unavailable.";
         }
       }
+
+      const anatomy: QueryAnatomy = {
+        generator: "direct-sql",
+        model: insightSource === "gemini" ? configuredModel : null,
+        validation: {
+          passed: true,
+          limitEnforced: Boolean(check.limitEnforced),
+        },
+        repair: { attempted: false, succeeded: false },
+        insightSource,
+        insightFallbackReason,
+        usedParentContext: false,
+      };
 
       return NextResponse.json({
         question: question || "Custom SQL Query",
         sql: check.sql,
         ...result,
         insight,
-        mode,
+        mode: "sql-direct" as const,
+        anatomy,
       });
     }
 
-    // Natural-language mode with live Gemini
+    // 2. Natural-language mode with live Gemini
     if (effectiveKey) {
-      let rawSql = await generateSqlWithGemini(question, undefined, effectiveKey);
+      let repairAttempted = false;
+      let repairSucceeded = false;
+      let repairReason: string | undefined;
+
+      let rawSql = await generateSqlWithGemini(
+        question,
+        undefined,
+        effectiveKey,
+        parentContext
+      );
       let validation = sanitizeAndValidateSql(rawSql);
 
       if (!validation.valid) {
+        repairAttempted = true;
+        repairReason = validation.error || "Generated SQL failed safety guard";
         rawSql = await generateSqlWithGemini(
           question,
           {
             badSql: rawSql,
-            errorMsg: validation.error || "Invalid SQL syntax",
+            errorMsg: repairReason,
           },
-          effectiveKey
+          effectiveKey,
+          parentContext
         );
         validation = sanitizeAndValidateSql(rawSql);
+        if (validation.valid) {
+          repairSucceeded = true;
+        }
       }
 
       if (!validation.valid) {
@@ -104,10 +197,14 @@ export async function POST(req: NextRequest) {
         // Automatic 1-step SQL self-repair with Gemini
         const errMsg =
           sqlErr instanceof Error ? sqlErr.message : "SQLite execution error";
+        repairAttempted = true;
+        repairReason = errMsg;
+
         const repairedRaw = await generateSqlWithGemini(
           question,
           { badSql: validation.sql, errorMsg: errMsg },
-          effectiveKey
+          effectiveKey,
+          parentContext
         );
         const repairedCheck = sanitizeAndValidateSql(repairedRaw);
         if (!repairedCheck.valid) {
@@ -120,44 +217,108 @@ export async function POST(req: NextRequest) {
           );
         }
         validation = repairedCheck;
-        result = await executeReadOnlyQuery(validation.sql);
+        try {
+          result = await executeReadOnlyQuery(validation.sql);
+          repairSucceeded = true;
+        } catch (retryErr) {
+          return NextResponse.json(
+            {
+              error:
+                retryErr instanceof Error
+                  ? `SQL execution failed after repair: ${retryErr.message}`
+                  : "SQL execution failed after repair.",
+              sql: validation.sql,
+            },
+            { status: 422 }
+          );
+        }
       }
 
-      const insight = await generateInsightWithGemini(
-        question,
-        validation.sql,
-        result,
-        effectiveKey
-      );
+      // Independent AI insight generation: never discard valid SQL results if insight fails
+      let insight: string;
+      let insightSource: "gemini" | "deterministic" = "gemini";
+      let insightFallbackReason: string | undefined;
+      try {
+        insight = await generateInsightWithGemini(
+          question,
+          validation.sql,
+          result,
+          effectiveKey
+        );
+      } catch {
+        insight = buildDeterministicInsight(question, result);
+        insightSource = "deterministic";
+        insightFallbackReason =
+          "AI insight call failed; showing deterministic summary from SQLite rows.";
+      }
+
+      const anatomy: QueryAnatomy = {
+        generator: "gemini",
+        model: configuredModel,
+        validation: {
+          passed: true,
+          limitEnforced: Boolean(validation.limitEnforced),
+        },
+        repair: {
+          attempted: repairAttempted,
+          succeeded: repairSucceeded,
+          ...(repairReason ? { reason: repairReason } : {}),
+        },
+        insightSource,
+        ...(insightFallbackReason ? { insightFallbackReason } : {}),
+        usedParentContext: Boolean(parentContext),
+      };
 
       return NextResponse.json({
         question,
         sql: validation.sql,
         ...result,
         insight,
-        mode: "live-gemini",
+        mode: "live-gemini" as const,
+        anatomy,
       });
     }
 
-    // Fallback mode only if GOOGLE_API_KEY is missing in environment
-    const template = DEMO_FALLBACK_TEMPLATES.find((t) => t.match(question));
+    // 3. Deterministic Demo Template Mode (only when GOOGLE_API_KEY is missing)
+    const template = resolveDemoTemplate(question);
     if (template) {
       const check = sanitizeAndValidateSql(template.sql);
+      if (!check.valid) {
+        return NextResponse.json(
+          { error: check.error || "Template SQL validation failed." },
+          { status: 500 }
+        );
+      }
       const result = await executeReadOnlyQuery(check.sql);
+      const anatomy: QueryAnatomy = {
+        generator: "demo-template",
+        model: null,
+        validation: {
+          passed: true,
+          limitEnforced: Boolean(check.limitEnforced),
+        },
+        repair: { attempted: false, succeeded: false },
+        insightSource: "deterministic",
+        usedParentContext: false,
+      };
+
       return NextResponse.json({
         question,
         sql: check.sql,
         ...result,
         insight: template.insight(result),
-        mode: "demo-fallback",
+        mode: "demo-fallback" as const,
+        anatomy,
       });
     }
 
     return NextResponse.json(
       {
         error:
-          "GOOGLE_API_KEY is not configured on the server. Add GOOGLE_API_KEY in Vercel Environment Variables (or paste a temporary Gemini API key in Settings) to ask custom free-form questions.",
+          "Demo mode supports curated & scoped analytical patterns without an API key. Add a Gemini API key in Engine Settings to run arbitrary free-form questions, or pick a supported investigation below.",
         needsApiKey: true,
+        supportedTopics: SUPPORTED_DEMO_TOPICS,
+        suggestedAlternatives: STARTER_QUESTIONS,
       },
       { status: 400 }
     );

@@ -6,6 +6,7 @@ export interface QueryExecutionResult {
   columns: string[];
   rows: Record<string, string | number | null>[];
   rowCount: number;
+  truncated: boolean;
   executionMs: number;
 }
 
@@ -36,7 +37,11 @@ async function loadDatabase(): Promise<Database> {
   });
 
   const dbFileBuffer = fs.readFileSync(dbPath);
-  return new SQL.Database(new Uint8Array(dbFileBuffer));
+  const db = new SQL.Database(new Uint8Array(dbFileBuffer));
+  // Ensure customer_unique_id indexes exist in memory so JOINs between sales and customer_segments stay sub-100ms
+  db.run("CREATE INDEX IF NOT EXISTS idx_sales_cust ON sales(customer_unique_id)");
+  db.run("CREATE INDEX IF NOT EXISTS idx_rfm_cust ON customer_segments(customer_unique_id)");
+  return db;
 }
 
 export async function getDb(): Promise<Database> {
@@ -60,9 +65,13 @@ export async function executeReadOnlyQuery(
     const columns = stmt.getColumnNames();
     const rows: Record<string, string | number | null>[] = [];
     const MAX_ROWS = 200;
+    let truncated = false;
 
     while (stmt.step()) {
-      if (rows.length >= MAX_ROWS) break;
+      if (rows.length >= MAX_ROWS) {
+        truncated = true;
+        break;
+      }
       const obj = stmt.getAsObject() as Record<string, unknown>;
       const cleanRow: Record<string, string | number | null> = {};
       for (const col of columns) {
@@ -87,6 +96,7 @@ export async function executeReadOnlyQuery(
       columns,
       rows,
       rowCount: rows.length,
+      truncated,
       executionMs,
     };
   } finally {

@@ -10,6 +10,7 @@ interface DataTableProps {
   caption: string;
   tableId: string;
   responsiveStack?: boolean;
+  onCellInspect?: (column: string, value: string) => void;
 }
 
 type SortDirection = "asc" | "desc" | null;
@@ -20,6 +21,7 @@ export function DataTable({
   caption,
   tableId,
   responsiveStack = true,
+  onCellInspect,
 }: DataTableProps) {
   const [sortCol, setSortCol] = useState<string | null>(null);
   const [sortDir, setSortDir] = useState<SortDirection>(null);
@@ -73,25 +75,39 @@ export function DataTable({
           <tr>
             {columns.map((col) => {
               const isSorted = sortCol === col;
-              const ariaSort = isSorted
-                ? sortDir === "asc"
-                  ? "ascending"
-                  : "descending"
-                : "none";
               return (
-                <th key={col} scope="col" aria-sort={ariaSort}>
+                <th
+                  key={col}
+                  scope="col"
+                  {...(isSorted && sortDir
+                    ? {
+                        "aria-sort":
+                          sortDir === "asc" ? "ascending" : "descending",
+                      }
+                    : {})}
+                >
                   <button
                     type="button"
+                    aria-description="Sortable"
                     onClick={() => handleSort(col)}
-                    className="inline-flex items-center gap-1.5 text-left font-semibold text-slate-700 hover:text-slate-950 focus-visible:outline-2"
+                    className="inline-flex items-center gap-1.5 text-left font-semibold text-[#A3ADC2] hover:text-[#F1F4FB] cursor-pointer"
                   >
                     <span>{humanizeColumn(col)}</span>
                     {isSorted && sortDir === "asc" ? (
-                      <ArrowUp className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+                      <ArrowUp
+                        className="h-3.5 w-3.5 text-[#C8F65D]"
+                        aria-hidden="true"
+                      />
                     ) : isSorted && sortDir === "desc" ? (
-                      <ArrowDown className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
+                      <ArrowDown
+                        className="h-3.5 w-3.5 text-[#C8F65D]"
+                        aria-hidden="true"
+                      />
                     ) : (
-                      <ArrowUpDown className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+                      <ArrowUpDown
+                        className="h-3.5 w-3.5 text-[#A3ADC2]/50"
+                        aria-hidden="true"
+                      />
                     )}
                   </button>
                 </th>
@@ -104,9 +120,9 @@ export function DataTable({
             <tr>
               <td
                 colSpan={columns.length}
-                className="py-8 text-center text-sm text-slate-500"
+                className="py-8 text-center text-sm text-[#A3ADC2]"
               >
-                Query returned 0 rows.
+                Nothing found. Try adjusting the query filter.
               </td>
             </tr>
           ) : (
@@ -117,19 +133,38 @@ export function DataTable({
                   const formatted = formatCellValue(col, val);
                   const isNum = typeof val === "number";
                   const label = humanizeColumn(col);
+                  const canDrill =
+                    Boolean(onCellInspect) &&
+                    typeof val === "string" &&
+                    /category|state|segment|month/i.test(col);
+
                   if (colIdx === 0) {
                     return (
                       <th
                         key={col}
                         scope="row"
                         data-label={label}
-                        className={`font-medium text-slate-900 ${
+                        className={`font-medium text-[#F1F4FB] ${
                           isNum ? "tabular-nums" : ""
                         }`}
                       >
-                        <span className="truncate max-w-[260px] inline-block align-bottom" title={formatted}>
-                          {formatted}
-                        </span>
+                        {canDrill ? (
+                          <button
+                            type="button"
+                            onClick={() => onCellInspect?.(col, String(val))}
+                            className="truncate max-w-[260px] inline-block align-bottom text-left text-[#F1F4FB] hover:text-[#C8F65D] underline decoration-[#537CFF]/50 underline-offset-4 cursor-pointer"
+                            title={`Branch investigation on ${formatted}`}
+                          >
+                            {formatted}
+                          </button>
+                        ) : (
+                          <span
+                            className="truncate max-w-[260px] inline-block align-bottom"
+                            title={formatted}
+                          >
+                            {formatted}
+                          </span>
+                        )}
                       </th>
                     );
                   }
@@ -137,7 +172,7 @@ export function DataTable({
                     <td
                       key={col}
                       data-label={label}
-                      className={`text-slate-700 ${isNum ? "tabular-nums" : ""}`}
+                      className={`text-[#A3ADC2] ${isNum ? "tabular-nums" : ""}`}
                     >
                       {formatted}
                     </td>

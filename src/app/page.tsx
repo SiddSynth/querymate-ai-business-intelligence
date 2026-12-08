@@ -1,6 +1,6 @@
 import analyticsSnapshot from "@/data/analytics-snapshot.json";
 import { QueryMateApp } from "@/components/QueryMateApp";
-import type { AnalyticsSnapshot } from "@/components/DashboardPanels";
+import type { AnalyticsSnapshot } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 

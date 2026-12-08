@@ -386,7 +386,7 @@
       "segment": "Others",
       "customers": 21017,
       "avgRecency": 343.42,
-      "avgFrequency": 1.0,
+      "avgFrequency": 1,
       "avgMonetary": 117.3,
       "totalRevenue": 2465306.88
     },
@@ -410,7 +410,7 @@
       "segment": "New Customers",
       "customers": 14155,
       "avgRecency": 95.97,
-      "avgFrequency": 1.0,
+      "avgFrequency": 1,
       "avgMonetary": 119.96,
       "totalRevenue": 1698001.25
     }
@@ -662,5 +662,169 @@
         "importance": 0.0079
       }
     ]
-  }
+  },
+  "allStates": [
+    {
+      "state": "SP",
+      "revenue": 4235282.81,
+      "orders": 38747,
+      "customers": 37454
+    },
+    {
+      "state": "RJ",
+      "revenue": 1456584.28,
+      "orders": 11762,
+      "customers": 11340
+    },
+    {
+      "state": "MG",
+      "revenue": 1274852.3,
+      "orders": 10651,
+      "customers": 10318
+    },
+    {
+      "state": "RS",
+      "revenue": 612469.63,
+      "orders": 4996,
+      "customers": 4828
+    },
+    {
+      "state": "PR",
+      "revenue": 546526.75,
+      "orders": 4608,
+      "customers": 4464
+    },
+    {
+      "state": "SC",
+      "revenue": 400054.2,
+      "orders": 3297,
+      "customers": 3212
+    },
+    {
+      "state": "BA",
+      "revenue": 389498.15,
+      "orders": 3037,
+      "customers": 2945
+    },
+    {
+      "state": "DF",
+      "revenue": 239532.34,
+      "orders": 1968,
+      "customers": 1909
+    },
+    {
+      "state": "GO",
+      "revenue": 226290.04,
+      "orders": 1820,
+      "customers": 1761
+    },
+    {
+      "state": "ES",
+      "revenue": 225785.57,
+      "orders": 1880,
+      "customers": 1815
+    },
+    {
+      "state": "PE",
+      "revenue": 194239.95,
+      "orders": 1449,
+      "customers": 1411
+    },
+    {
+      "state": "CE",
+      "revenue": 151909.64,
+      "orders": 1125,
+      "customers": 1105
+    },
+    {
+      "state": "PA",
+      "revenue": 117434.68,
+      "orders": 827,
+      "customers": 805
+    },
+    {
+      "state": "MT",
+      "revenue": 103419.74,
+      "orders": 787,
+      "customers": 758
+    },
+    {
+      "state": "MA",
+      "revenue": 90121.36,
+      "orders": 641,
+      "customers": 622
+    },
+    {
+      "state": "MS",
+      "revenue": 78482.16,
+      "orders": 638,
+      "customers": 620
+    },
+    {
+      "state": "PB",
+      "revenue": 64613.21,
+      "orders": 437,
+      "customers": 424
+    },
+    {
+      "state": "PI",
+      "revenue": 61826.19,
+      "orders": 423,
+      "customers": 415
+    },
+    {
+      "state": "RN",
+      "revenue": 59447.42,
+      "orders": 421,
+      "customers": 411
+    },
+    {
+      "state": "AL",
+      "revenue": 47354.21,
+      "orders": 337,
+      "customers": 329
+    },
+    {
+      "state": "SE",
+      "revenue": 42639.19,
+      "orders": 301,
+      "customers": 296
+    },
+    {
+      "state": "TO",
+      "revenue": 33370.54,
+      "orders": 241,
+      "customers": 235
+    },
+    {
+      "state": "RO",
+      "revenue": 30490.15,
+      "orders": 210,
+      "customers": 199
+    },
+    {
+      "state": "AM",
+      "revenue": 16951.65,
+      "orders": 131,
+      "customers": 127
+    },
+    {
+      "state": "AC",
+      "revenue": 10453.57,
+      "orders": 65,
+      "customers": 62
+    },
+    {
+      "state": "AP",
+      "revenue": 9952.48,
+      "orders": 61,
+      "customers": 60
+    },
+    {
+      "state": "RR",
+      "revenue": 6136.37,
+      "orders": 40,
+      "customers": 39
+    }
+  ]
 }
