@@ -1,6 +1,24 @@
 # QueryMate — The Discovery Canvas
 
+**Live App:** https://querymate-ai-business-intelligence.vercel.app/
+
 An interactive data exploration workspace built on the **historical Olist Brazilian E-Commerce Dataset** (`2016-09-04` to `2018-09-03` · `104,397` sales items · `90,900` orders · `87,929` unique customers). Designed around the idea that **one question leads to another**, QueryMate pairs a branching visual investigation canvas with read-only SQLite execution (`sql.js`), Google Gemini natural-language-to-SQL translation, RFM customer cohort analysis, and historical Random Forest revenue forecast evaluation.
+
+---
+
+## Product Views
+
+### 1. Explore — The Discovery Canvas
+![QueryMate Discovery Canvas](images/discovery_canvas.png)
+
+### 2. Market Overview
+![QueryMate Market Overview](images/market_overview.png)
+
+### 3. Customers — The Segment Galaxy
+![QueryMate Segment Galaxy](images/segment_galaxy.png)
+
+### 4. Forecast — The Time Horizon
+![QueryMate Time Horizon](images/time_horizon.png)
 
 ---
 
